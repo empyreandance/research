@@ -1,15 +1,15 @@
 {
   "office": "SGF",
-  "product_id": "202611292341-KSGF-FXUS63-AFDSGF",
-  "afd_time": "2026-11-29T23:41:00Z",
+  "product_id": "202611301131-KSGF-FXUS63-AFDSGF",
+  "afd_time": "2026-11-30T11:31:00Z",
   "section_type": "long_term",
-  "updated": "2026-11-30T01:57:23.648872+00:00",
-  "query_preview": "/MONDAY NIGHT THROUGH SUNDAY/...\nIssued at 130 PM CST Sun Nov 29 2026\n\nWarmer Temps: Ensembles continue to suggest that a zonal flow\nTuesday will then shift to a southwest flow Wednesday onward. \nThis will allow for warmer air aloft to build into the area with\nhigh temps well into the 50s Tuesday and 60s on Wednesday and \nThursday.\n\nRain Chances Thursday/Friday: Ensembles are in decent agreement\nthat our next precip maker will come out of the southwest US on\nThursday. Plenty of moisture looks to be available with this\nsystem and rain chances are already in the 70-80% range. Mean MU\nCAPE from the LREF (ENS) is generally less than 500j/kg.\nTherefore some thunderstorm potential exists. Current machine\nlearning tools, CIPS analogs and SPC outlooks favor highest\nthunderstorm chances/severity to the south of the area.",
+  "updated": "2026-11-30T11:40:40.680927+00:00",
+  "query_preview": "/WEDNESDAY THROUGH SUNDAY/...\nIssued at 1145 PM CST Sun Nov 29 2026\n\nTemperatures will trend warmer through mid-week as 500mb flow\nbecomes more zonal and the surface ridge over the area today moves\neast, placing us in southerly flow between the ridge an a \ndeveloping low over the SW CONUS. Highs will increase to the \n60s Wednesday through Friday. Next weekend looks to be cooler\nwith highs in the 50s following the potential passage of a \nsystem.\n\nPrecip chances around 90% return Thursday and Thursday night as\nensembles show an upper low and surface low moving from the SW \nCONUS to the central CONUS. Thunderstorms will be possible given\nthe warm airmass in place and potential strength of the system,\nbut severe weather is not expected given LREF probabilities of \n> 500 J/kg of SBCAPE and > 750 J/kg of MUCAPE being less than \n10%. Ensembles favor less than an inch of QPF with the system, \nwith NBM probabilities for > 1.0\" at 20-40%.",
   "analogs": [
     {
       "datetime_utc": "2005-02-08T02:09Z",
       "source_file": "SGF_2005_08_0209.txt",
-      "similarity": 0.9387441873550415,
+      "similarity": 0.9322195649147034,
       "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
@@ -44,10 +44,10 @@
       }
     },
     {
-      "datetime_utc": "2004-02-18T12:16Z",
-      "source_file": "SGF_2004_18_1216.txt",
-      "similarity": 0.9221662282943726,
-      "label": "quiet",
+      "datetime_utc": "2005-12-22T20:58Z",
+      "source_file": "SGF_2005_22_2058.txt",
+      "similarity": 0.9304463863372803,
+      "label": "winter",
       "is_severe": false,
       "daily_breakdown": {
         "0": {
@@ -59,12 +59,16 @@
           "counts": {}
         },
         "2": {
-          "label": "quiet",
-          "counts": {}
+          "label": "winter",
+          "counts": {
+            "winter": 4
+          }
         },
         "3": {
-          "label": "quiet",
-          "counts": {}
+          "label": "winter",
+          "counts": {
+            "winter": 1
+          }
         },
         "4": {
           "label": "quiet",
@@ -81,9 +85,53 @@
       }
     },
     {
-      "datetime_utc": "2017-03-26T19:38Z",
-      "source_file": "SGF_2017_26_1938.txt",
-      "similarity": 0.9199965596199036,
+      "datetime_utc": "2005-11-23T12:43Z",
+      "source_file": "SGF_2005_23_1243.txt",
+      "similarity": 0.9180408120155334,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 4
+          }
+        },
+        "4": {
+          "label": "tornado",
+          "counts": {
+            "severe_hail": 15,
+            "severe_wind": 35,
+            "tornado": 12,
+            "flood": 6
+          }
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2017-03-26T23:11Z",
+      "source_file": "SGF_2017_26_2311.txt",
+      "similarity": 0.9143431186676025,
       "label": "tornado",
       "is_severe": true,
       "daily_breakdown": {
@@ -130,173 +178,9 @@
       }
     },
     {
-      "datetime_utc": "2005-12-22T20:58Z",
-      "source_file": "SGF_2005_22_2058.txt",
-      "similarity": 0.9165832996368408,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "winter",
-          "counts": {
-            "winter": 4
-          }
-        },
-        "3": {
-          "label": "winter",
-          "counts": {
-            "winter": 1
-          }
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2006-02-16T23:30Z",
-      "source_file": "SGF_2006_16_2330_1.txt",
-      "similarity": 0.9134678840637207,
-      "label": "tornado",
-      "is_severe": true,
-      "daily_breakdown": {
-        "0": {
-          "label": "tornado",
-          "counts": {
-            "severe_hail": 45,
-            "severe_wind": 11,
-            "tornado": 1
-          }
-        },
-        "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 27
-          }
-        },
-        "2": {
-          "label": "winter",
-          "counts": {
-            "winter": 7
-          }
-        },
-        "3": {
-          "label": "winter",
-          "counts": {
-            "winter": 4
-          }
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2004-05-06T18:41Z",
-      "source_file": "SGF_2004_06_1841.txt",
-      "similarity": 0.9123311042785645,
-      "label": "severe_hail",
-      "is_severe": true,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "severe_hail",
-          "counts": {
-            "severe_hail": 1
-          }
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2016-10-21T23:57Z",
-      "source_file": "SGF_2016_21_2357.txt",
-      "similarity": 0.9066452980041504,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
       "datetime_utc": "2016-10-22T05:00Z",
       "source_file": "SGF_2016_22_0500.txt",
-      "similarity": 0.9066452980041504,
+      "similarity": 0.9136106967926025,
       "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
@@ -331,9 +215,9 @@
       }
     },
     {
-      "datetime_utc": "2004-01-05T01:59Z",
-      "source_file": "SGF_2004_05_0159.txt",
-      "similarity": 0.9052316546440125,
+      "datetime_utc": "2016-10-21T19:09Z",
+      "source_file": "SGF_2016_21_1909.txt",
+      "similarity": 0.9136106967926025,
       "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
@@ -370,7 +254,7 @@
     {
       "datetime_utc": "2006-01-08T23:47Z",
       "source_file": "SGF_2006_08_2347.txt",
-      "similarity": 0.9044091105461121,
+      "similarity": 0.9128475189208984,
       "label": "severe_wind",
       "is_severe": true,
       "daily_breakdown": {
@@ -413,22 +297,157 @@
           "counts": {}
         }
       }
+    },
+    {
+      "datetime_utc": "2005-07-21T03:35Z",
+      "source_file": "SGF_2005_21_0335.txt",
+      "similarity": 0.9028498530387878,
+      "label": "severe_wind",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_hail": 5,
+            "severe_wind": 3
+          }
+        },
+        "1": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_hail": 8,
+            "severe_wind": 4
+          }
+        },
+        "2": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_hail": 7,
+            "severe_wind": 34
+          }
+        },
+        "3": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 1
+          }
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 4,
+            "severe_hail": 2
+          }
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2016-04-11T18:18Z",
+      "source_file": "SGF_2016_11_1818.txt",
+      "similarity": 0.902823805809021,
+      "label": "quiet",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2006-02-16T23:30Z",
+      "source_file": "SGF_2006_16_2330_1.txt",
+      "similarity": 0.8998074531555176,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "tornado",
+          "counts": {
+            "severe_hail": 45,
+            "severe_wind": 11,
+            "tornado": 1
+          }
+        },
+        "1": {
+          "label": "winter",
+          "counts": {
+            "winter": 27
+          }
+        },
+        "2": {
+          "label": "winter",
+          "counts": {
+            "winter": 7
+          }
+        },
+        "3": {
+          "label": "winter",
+          "counts": {
+            "winter": 4
+          }
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
     }
   ],
   "signal": {
     "level": "QUIET",
-    "severe_fraction": 0.48,
-    "mean_similarity": 0.8462708055973053,
+    "severe_fraction": 0.49,
+    "mean_similarity": 0.8506549108028412,
     "base_rate": 0.6294339304886007,
-    "signal_value": -0.14943393048860076,
-    "percentile": 29,
+    "signal_value": -0.13943393048860075,
+    "percentile": 30,
     "office_lift": 0.12068606951139926,
-    "n_severe": 4,
+    "n_severe": 5,
     "n_total": 10,
-    "n_severe_signal": 48,
+    "n_severe_signal": 49,
     "n_total_signal": 100,
-    "product_id": "202611292341-KSGF-FXUS63-AFDSGF",
-    "afd_time": "2026-11-29T23:41:00Z",
-    "updated": "2026-11-30T01:57:23.648872+00:00"
+    "product_id": "202611301131-KSGF-FXUS63-AFDSGF",
+    "afd_time": "2026-11-30T11:31:00Z",
+    "updated": "2026-11-30T11:40:40.680927+00:00"
   }
 }
