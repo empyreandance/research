@@ -1,15 +1,15 @@
 {
   "office": "CTP",
-  "product_id": "202612031132-KCTP-FXUS61-AFDCTP",
-  "afd_time": "2026-12-03T11:32:00Z",
+  "product_id": "202612041856-KCTP-FXUS61-AFDCTP",
+  "afd_time": "2026-12-04T18:56:00Z",
   "section_type": "discussion",
-  "updated": "2026-12-03T18:13:57.349702+00:00",
-  "query_preview": "..\nKEY MESSAGE 1: Mild temperatures continue through the first \nweekend of December\n\nAfter a top 6 warmest November across the Commonwealth (see \nClimate section), our streak of very warm days continues \nthrough Monday. After patchy valley fog mixes out this morning,\nhigh clouds will result in filtered sunshine this afternoon and\nhighs generally in the 50s. Southwest winds will pump in\nadditional moisture ahead of our next weather maker tonight,\nwith valley fog possible once again. A few of the deepest\nvalleys could drop below freezing, but most locations will stay\njust above. Southeast winds will keep clouds in place and\ncontribute to slightly cooler (but still well above average) \ntemperatures on Friday. \n\nDespite being on the west side of a departing storm system on \nSaturday, temperatures will actually trend even warmer Saturday \nafternoon. Usually these storm systems have much cooler air \nbehind them this time of year, but the El Nino pattern is \nkeeping Canada quite mild. Saturday will be the warmest day of \nthe week with highs making a run at 70F across the southeast \nwhile upper 50s will be common west of I-99 and north of I-80. \nSunday trends cooler (and still above average) once again with \nhighs in the upper 40s to mid 50s, before one more very warm day\non Monday. Highs in the 50s and 60s will be accompanied by very\nblustery winds Monday afternoon as a series of strong cold \nfronts sweeps through.\n\n------------------------------------------------------------------\n\nKEY MESSAGE 2: Periods of rain Friday-Friday night and Sunday \nnight into Monday\n\nTwo systems tracking across the southern U.S. are set to deliver\nperiods of rain to CPA Friday-Friday night and again Sunday \nnight into Monday. Timing may shift by +/- 6 to 12 hours, but \nmodel guidance is in pretty good agreement at this range. Both\nsystems could produce a few rumbles of thunder, but no severe\nweather is expected. Breezy conditions are also anticipated \nahead of and behind each system. Monday looks like the windiest\nday at this point, with wind gusts 25 to 35mph possible at this\ntime. No flooding or winter weather impacts are expected.",
+  "updated": "2026-12-04T19:07:30.046549+00:00",
+  "query_preview": "..\n\nKEY MESSAGE 1: Mild with periods of rain for the first weekend\nof December \n\nRain spreads across CPA this afternoon into tonight before \ntapering to a light mist/drizzle/fog by early Saturday morning.\nLow temps in the 45-50 range will be very mild for this time of\nyear +20-25 degrees above climo. \n\nSecondary cold front pressing southeast from the eastern Great\nLakes could trigger a few showers Saturday afternoon with very\nlight and spotty QPF amounts. Most of the time will be dry and\nunseasonably mild with highs 15 to 25 degree above historical\naverages or close to 70 degrees in the Lower Susq Valley (LSV).\n\nDry weather Saturday night into the first part of Sunday will\nnot last long with another, more robust mild and wet system to\nbring the first weekend of December to a close. Current rainfall\nprojections are in the 0.50-1\" range Sunday PM into Monday\nmorning. Temps Sunday night look to go non-diurnal into Monday \nwith strong southerly flow ahead of the cold front shifting to \nthe west. \n\n-----------------------------------------------------------------\n \nKEY MESSAGE 2: Windy start to next week followed by modest \n cooling trend \n\nPre-frontal wind gusts up to 40 mph are possible over the higher\nterrain Sunday night. Wind gusts from the west behind the front\ncould reach similar magnitudes Monday afternoon for a windy\nstart to next week. \n\nTemperatures will trend modestly cooler Tuesday into the second\nhalf of next week, but still run above average for early/mid\nDecember.",
   "analogs": [
     {
-      "datetime_utc": "2004-11-26T03:07Z",
-      "source_file": "CTP_2004_26_0307.txt",
-      "similarity": 0.9660402536392212,
+      "datetime_utc": "2015-04-13T10:09Z",
+      "source_file": "CTP_2015_13_1009.txt",
+      "similarity": 0.9723640084266663,
       "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
@@ -44,27 +44,89 @@
       }
     },
     {
-      "datetime_utc": "2004-11-25T18:48Z",
-      "source_file": "CTP_2004_25_1848.txt",
-      "similarity": 0.9660402536392212,
-      "label": "quiet",
-      "is_severe": false,
+      "datetime_utc": "2024-04-02T17:53Z",
+      "source_file": "CTP_2024_02_1753.txt",
+      "similarity": 0.9711635112762451,
+      "label": "severe_wind",
+      "is_severe": true,
       "daily_breakdown": {
         "0": {
-          "label": "quiet",
-          "counts": {}
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 5,
+            "flood": 58
+          }
         },
         "1": {
-          "label": "quiet",
-          "counts": {}
+          "label": "severe_hail",
+          "counts": {
+            "flood": 36,
+            "severe_hail": 1,
+            "winter": 9
+          }
         },
         "2": {
+          "label": "severe_hail",
+          "counts": {
+            "severe_hail": 1,
+            "winter": 20
+          }
+        },
+        "3": {
+          "label": "winter",
+          "counts": {
+            "winter": 5
+          }
+        },
+        "4": {
+          "label": "winter",
+          "counts": {
+            "winter": 1
+          }
+        },
+        "5": {
           "label": "quiet",
           "counts": {}
         },
-        "3": {
+        "6": {
           "label": "quiet",
           "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2024-04-03T00:33Z",
+      "source_file": "CTP_2024_03_0033.txt",
+      "similarity": 0.9711635112762451,
+      "label": "severe_hail",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "severe_hail",
+          "counts": {
+            "flood": 36,
+            "severe_hail": 1,
+            "winter": 9
+          }
+        },
+        "1": {
+          "label": "severe_hail",
+          "counts": {
+            "severe_hail": 1,
+            "winter": 20
+          }
+        },
+        "2": {
+          "label": "winter",
+          "counts": {
+            "winter": 5
+          }
+        },
+        "3": {
+          "label": "winter",
+          "counts": {
+            "winter": 1
+          }
         },
         "4": {
           "label": "quiet",
@@ -81,46 +143,9 @@
       }
     },
     {
-      "datetime_utc": "2005-02-10T15:30Z",
-      "source_file": "CTP_2005_10_1530.txt",
-      "similarity": 0.9499276876449585,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2006-05-08T14:34Z",
-      "source_file": "CTP_2006_08_1434_1.txt",
-      "similarity": 0.9492567777633667,
+      "datetime_utc": "2016-09-27T05:58Z",
+      "source_file": "CTP_2016_27_0558.txt",
+      "similarity": 0.9681598544120789,
       "label": "severe_wind",
       "is_severe": true,
       "daily_breakdown": {
@@ -129,30 +154,32 @@
           "counts": {}
         },
         "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
           "label": "severe_wind",
           "counts": {
-            "severe_wind": 2
-          }
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "severe_hail",
-          "counts": {
-            "severe_hail": 17,
+            "severe_wind": 1,
             "flood": 2
           }
         },
+        "2": {
+          "label": "severe_wind",
+          "counts": {
+            "flood": 15,
+            "severe_wind": 1,
+            "severe_hail": 4
+          }
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
         "6": {
           "label": "quiet",
           "counts": {}
@@ -160,249 +187,227 @@
       }
     },
     {
-      "datetime_utc": "2005-11-16T14:49Z",
-      "source_file": "CTP_2005_16_1449.txt",
-      "similarity": 0.9412832260131836,
+      "datetime_utc": "2009-05-17T11:40Z",
+      "source_file": "CTP_2009_17_1140.txt",
+      "similarity": 0.9677207469940186,
       "label": "severe_wind",
       "is_severe": true,
       "daily_breakdown": {
         "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
           "label": "severe_wind",
           "counts": {
+            "severe_hail": 14,
             "severe_wind": 1
           }
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
         }
       }
     },
     {
-      "datetime_utc": "2004-09-22T15:32Z",
-      "source_file": "CTP_2004_22_1532.txt",
-      "similarity": 0.9375276565551758,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2013-03-18T03:37Z",
-      "source_file": "CTP_2013_18_0337.txt",
-      "similarity": 0.9366597533226013,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 31
-          }
-        },
-        "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 3
-          }
-        },
-        "2": {
-          "label": "winter",
-          "counts": {
-            "winter": 51
-          }
-        },
-        "3": {
-          "label": "winter",
-          "counts": {
-            "winter": 56
-          }
-        },
-        "4": {
-          "label": "winter",
-          "counts": {
-            "winter": 19
-          }
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "winter",
-          "counts": {
-            "winter": 132
-          }
-        }
-      }
-    },
-    {
-      "datetime_utc": "2013-03-17T20:19Z",
-      "source_file": "CTP_2013_17_2019_1.txt",
-      "similarity": 0.9366597533226013,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 24
-          }
-        },
-        "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 31
-          }
-        },
-        "2": {
-          "label": "winter",
-          "counts": {
-            "winter": 3
-          }
-        },
-        "3": {
-          "label": "winter",
-          "counts": {
-            "winter": 51
-          }
-        },
-        "4": {
-          "label": "winter",
-          "counts": {
-            "winter": 56
-          }
-        },
-        "5": {
-          "label": "winter",
-          "counts": {
-            "winter": 19
-          }
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2025-05-28T17:53Z",
-      "source_file": "CTP_2025_28_1753.txt",
-      "similarity": 0.9341878890991211,
-      "label": "severe_wind",
-      "is_severe": true,
-      "daily_breakdown": {
-        "0": {
-          "label": "flood",
-          "counts": {
-            "flood": 10
-          }
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "severe_wind",
-          "counts": {
-            "flood": 63,
-            "severe_wind": 25
-          }
-        },
-        "3": {
-          "label": "severe_wind",
-          "counts": {
-            "severe_wind": 13,
-            "severe_hail": 7
-          }
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2018-03-27T21:17Z",
-      "source_file": "CTP_2018_27_2117.txt",
-      "similarity": 0.9326852560043335,
+      "datetime_utc": "2022-12-02T16:44Z",
+      "source_file": "CTP_2022_02_1644.txt",
+      "similarity": 0.965954601764679,
       "label": "flood",
       "is_severe": false,
       "daily_breakdown": {
         "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 8
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 2
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "winter",
+          "counts": {
+            "winter": 3
+          }
+        },
+        "4": {
           "label": "flood",
           "counts": {
             "flood": 1
           }
         },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2017-10-13T06:53Z",
+      "source_file": "CTP_2017_13_0653.txt",
+      "similarity": 0.9653609395027161,
+      "label": "severe_wind",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 49
+          }
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2013-04-01T19:53Z",
+      "source_file": "CTP_2013_01_1953.txt",
+      "similarity": 0.964733362197876,
+      "label": "winter",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "winter",
+          "counts": {
+            "winter": 3
+          }
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2010-10-10T13:55Z",
+      "source_file": "CTP_2010_10_1355.txt",
+      "similarity": 0.9646257162094116,
+      "label": "severe_wind",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 12,
+            "severe_hail": 13
+          }
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2021-12-17T03:47Z",
+      "source_file": "CTP_2021_17_0347.txt",
+      "similarity": 0.9645628333091736,
+      "label": "winter",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "winter",
+          "counts": {
+            "winter": 6
+          }
+        },
+        "2": {
+          "label": "winter",
+          "counts": {
+            "winter": 1
+          }
+        },
         "3": {
           "label": "quiet",
           "counts": {}
@@ -414,13 +419,13 @@
         "5": {
           "label": "winter",
           "counts": {
-            "winter": 189
+            "winter": 3
           }
         },
         "6": {
           "label": "winter",
           "counts": {
-            "winter": 106
+            "winter": 40
           }
         }
       }
@@ -428,18 +433,18 @@
   ],
   "signal": {
     "level": "QUIET",
-    "severe_fraction": 0.45,
-    "mean_similarity": 0.9210160076618195,
+    "severe_fraction": 0.41,
+    "mean_similarity": 0.9615209144353867,
     "base_rate": 0.5775495304987035,
-    "signal_value": -0.1275495304987035,
-    "percentile": 35,
+    "signal_value": -0.16754953049870352,
+    "percentile": 33,
     "office_lift": 0.11237046950129659,
-    "n_severe": 3,
+    "n_severe": 6,
     "n_total": 10,
-    "n_severe_signal": 45,
+    "n_severe_signal": 41,
     "n_total_signal": 100,
-    "product_id": "202612031132-KCTP-FXUS61-AFDCTP",
-    "afd_time": "2026-12-03T11:32:00Z",
-    "updated": "2026-12-03T18:13:57.349702+00:00"
+    "product_id": "202612041856-KCTP-FXUS61-AFDCTP",
+    "afd_time": "2026-12-04T18:56:00Z",
+    "updated": "2026-12-04T19:07:30.046549+00:00"
   }
 }
