@@ -1,15 +1,15 @@
 {
   "office": "FFC",
-  "product_id": "202612062330-KFFC-FXUS62-AFDFFC",
-  "afd_time": "2026-12-06T23:30:00Z",
+  "product_id": "202612070923-KFFC-FXUS62-AFDFFC",
+  "afd_time": "2026-12-07T09:23:00Z",
   "section_type": "long_term",
-  "updated": "2026-12-07T01:53:57.056832+00:00",
-  "query_preview": "..\n(Tuesday morning through next Saturday)\nIssued at 154 PM EST Sun Dec 6 2026\n\nTemperatures continue to run at our climatological norms through the \nlong term with highs in the upper 50s and lower 60s. We'll see a \ngradual warming trend as we go into next weekend, but even the most \nambitious models don't take our temps back into the 70s. Overnight \nlows will gradually trend out of the 30s and into the low 40s as \nwell.\n\nA weak front on Wednesday and into Thursday will give us our next \nshot at rain, though significant rainfall is not expected. Southern \nportions of the CWA could see up to an inch of rain while areas \nalong and north of I-20 could se little more than a trace. Severe \nweather is not expected, and at this point we're unlikely to see \nanything in the way of thunderstorms as the system is set to come \nin overnight and be largely a rain event. \n\nOnce that moves out, conditions will be clear and pleasant for \nremainder of the work week and well into the weekend. A few of the \nmodels are suggesting the possibility of additional rainfall late on \nSunday and into Monday but we have a long way to go before we can \nnail down the timing or nature of that system as it comes off the \nfront range.",
+  "updated": "2026-12-07T11:37:21.449957+00:00",
+  "query_preview": "..\n(Tuesday night through Sunday)\nIssued at 216 AM EST Mon Dec 7 2026\n\nThe long term starts with zonal flow over eastern CONUS on Tuesday \nmorning, with broad surface high pressure building into the Ohio \nRiver Valley region through the day. This will provide us with drier \nweather through Wednesday morning under mostly clear skies before a \nquick moving system pushes along the Gulf Coast, introducing a \nchance of scattered to numerous showers over the area Wednesday \nafternoon through Thursday morning. Rainfall totals will be limited, \nwith the highest amounts currently south of a line from Columbus to \nMacon, ranging from 0.20 to 0.40 inches, with lesser amounts \nexpected to the north. Severe weather is not expected from this \nevent. Conditions will improve through the day Thursday, with dry \nand clearing skies continuing through the first half of the weekend. \n\nSeasonable temperatures area expected through the weekend. Highs \nwill be in the upper 50s to lower 60s on Tuesday, dropping a few \ndegrees by midweek with the increased cloud cover midweek, then \nremaining cooler through the weekend. Overnight low will also drop \nback into the mid to upper 30s by late week. Surface winds will be \nout of the northeast to southeast on Tuesday before shifting back \naround to the west to northwest during the day Thursday, with a few \nafternoon gusts up to 20 mph. Guidance is indicating another chance \nof rain arriving by the second half of the weekend with a fetch of \nmoisture surging out of the Gulf, though timing and intensity will \nbe refined over the upcoming forecast cycles.",
   "analogs": [
     {
-      "datetime_utc": "2023-12-01T19:59Z",
-      "source_file": "FFC_2023_01_1959.txt",
-      "similarity": 0.96680748462677,
+      "datetime_utc": "2011-01-02T09:22Z",
+      "source_file": "FFC_2011_02_0922.txt",
+      "similarity": 0.9372666478157043,
       "label": "winter",
       "is_severe": false,
       "daily_breakdown": {
@@ -26,8 +26,10 @@
           "counts": {}
         },
         "3": {
-          "label": "quiet",
-          "counts": {}
+          "label": "winter",
+          "counts": {
+            "winter": 5
+          }
         },
         "4": {
           "label": "quiet",
@@ -36,59 +38,22 @@
         "5": {
           "label": "winter",
           "counts": {
-            "winter": 9
+            "winter": 11
           }
         },
         "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2023-12-02T06:05Z",
-      "source_file": "FFC_2023_02_0605.txt",
-      "similarity": 0.96680748462677,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
           "label": "winter",
           "counts": {
-            "winter": 9
+            "winter": 8
           }
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
         }
       }
     },
     {
-      "datetime_utc": "2012-01-01T05:55Z",
-      "source_file": "FFC_2012_01_0555.txt",
-      "similarity": 0.9610849022865295,
-      "label": "severe_hail",
+      "datetime_utc": "2010-01-22T21:02Z",
+      "source_file": "FFC_2010_22_2102.txt",
+      "similarity": 0.9356757402420044,
+      "label": "severe_wind",
       "is_severe": true,
       "daily_breakdown": {
         "0": {
@@ -96,101 +61,107 @@
           "counts": {}
         },
         "1": {
-          "label": "winter",
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "severe_wind",
           "counts": {
-            "winter": 2
+            "flood": 20,
+            "severe_wind": 18
+          }
+        },
+        "3": {
+          "label": "flood",
+          "counts": {
+            "flood": 1
+          }
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2010-01-23T03:04Z",
+      "source_file": "FFC_2010_23_0304.txt",
+      "similarity": 0.9356757402420044,
+      "label": "severe_wind",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "severe_wind",
+          "counts": {
+            "flood": 20,
+            "severe_wind": 18
           }
         },
         "2": {
+          "label": "flood",
+          "counts": {
+            "flood": 1
+          }
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "winter",
+          "counts": {
+            "winter": 96
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2025-12-08T11:25Z",
+      "source_file": "FFC_2025_08_1125.txt",
+      "similarity": 0.9353563785552979,
+      "label": "winter",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
           "label": "winter",
           "counts": {
             "winter": 4
           }
         },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "severe_hail",
-          "counts": {
-            "severe_hail": 1
-          }
-        }
-      }
-    },
-    {
-      "datetime_utc": "2009-01-19T08:52Z",
-      "source_file": "FFC_2009_19_0852.txt",
-      "similarity": 0.9608367085456848,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
         "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 2
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "2": {
           "label": "quiet",
           "counts": {}
         },
         "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2013-01-18T19:57Z",
-      "source_file": "FFC_2013_18_1957_1.txt",
-      "similarity": 0.9588203430175781,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
           "label": "winter",
           "counts": {
             "winter": 1
           }
         },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
         "4": {
           "label": "quiet",
           "counts": {}
@@ -200,56 +171,15 @@
           "counts": {}
         },
         "6": {
-          "label": "winter",
-          "counts": {
-            "winter": 5
-          }
+          "label": "quiet",
+          "counts": {}
         }
       }
     },
     {
-      "datetime_utc": "2015-12-15T06:05Z",
-      "source_file": "FFC_2015_15_0605.txt",
-      "similarity": 0.9583064317703247,
-      "label": "flood",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "flood",
-          "counts": {
-            "flood": 1
-          }
-        }
-      }
-    },
-    {
-      "datetime_utc": "2015-12-14T23:30Z",
-      "source_file": "FFC_2015_14_2330.txt",
-      "similarity": 0.9583064317703247,
+      "datetime_utc": "2014-12-03T13:00Z",
+      "source_file": "FFC_2014_03_1300.txt",
+      "similarity": 0.934870183467865,
       "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
@@ -284,21 +214,21 @@
       }
     },
     {
-      "datetime_utc": "2010-09-15T20:02Z",
-      "source_file": "FFC_2010_15_2002.txt",
-      "similarity": 0.958259105682373,
-      "label": "severe_wind",
-      "is_severe": true,
+      "datetime_utc": "2024-12-21T11:21Z",
+      "source_file": "FFC_2024_21_1121.txt",
+      "similarity": 0.934796929359436,
+      "label": "winter",
+      "is_severe": false,
       "daily_breakdown": {
         "0": {
-          "label": "quiet",
-          "counts": {}
+          "label": "winter",
+          "counts": {
+            "winter": 1
+          }
         },
         "1": {
-          "label": "severe_wind",
-          "counts": {
-            "severe_wind": 1
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "2": {
           "label": "quiet",
@@ -317,26 +247,21 @@
           "counts": {}
         },
         "6": {
-          "label": "severe_wind",
-          "counts": {
-            "severe_hail": 1,
-            "severe_wind": 3
-          }
+          "label": "quiet",
+          "counts": {}
         }
       }
     },
     {
-      "datetime_utc": "2008-01-22T03:00Z",
-      "source_file": "FFC_2008_22_0300.txt",
-      "similarity": 0.9580111503601074,
+      "datetime_utc": "2010-01-02T08:47Z",
+      "source_file": "FFC_2010_02_0847.txt",
+      "similarity": 0.9347919225692749,
       "label": "winter",
       "is_severe": false,
       "daily_breakdown": {
         "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 11
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "1": {
           "label": "quiet",
@@ -347,14 +272,94 @@
           "counts": {}
         },
         "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
           "label": "winter",
           "counts": {
             "winter": 1
           }
         },
+        "5": {
+          "label": "winter",
+          "counts": {
+            "winter": 22
+          }
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2011-12-02T19:10Z",
+      "source_file": "FFC_2011_02_1910.txt",
+      "similarity": 0.9347692728042603,
+      "label": "winter",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
         "4": {
           "label": "quiet",
           "counts": {}
+        },
+        "5": {
+          "label": "winter",
+          "counts": {
+            "winter": 2
+          }
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2011-12-03T03:15Z",
+      "source_file": "FFC_2011_03_0315.txt",
+      "similarity": 0.9347692728042603,
+      "label": "winter",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "winter",
+          "counts": {
+            "winter": 2
+          }
         },
         "5": {
           "label": "quiet",
@@ -367,23 +372,19 @@
       }
     },
     {
-      "datetime_utc": "2008-01-21T20:38Z",
-      "source_file": "FFC_2008_21_2038.txt",
-      "similarity": 0.9575223922729492,
-      "label": "winter",
+      "datetime_utc": "2025-12-27T11:27Z",
+      "source_file": "FFC_2025_27_1127.txt",
+      "similarity": 0.9347418546676636,
+      "label": "quiet",
       "is_severe": false,
       "daily_breakdown": {
         "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 1
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 11
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "2": {
           "label": "quiet",
@@ -394,10 +395,8 @@
           "counts": {}
         },
         "4": {
-          "label": "winter",
-          "counts": {
-            "winter": 1
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "5": {
           "label": "quiet",
@@ -412,18 +411,18 @@
   ],
   "signal": {
     "level": "QUIET",
-    "severe_fraction": 0.38,
-    "mean_similarity": 0.9539147335290908,
+    "severe_fraction": 0.25,
+    "mean_similarity": 0.9317362201213837,
     "base_rate": 0.7005541628183137,
-    "signal_value": -0.3205541628183137,
-    "percentile": 15,
+    "signal_value": -0.45055416281831373,
+    "percentile": 8,
     "office_lift": 0.058685837181686296,
     "n_severe": 2,
     "n_total": 10,
-    "n_severe_signal": 38,
+    "n_severe_signal": 25,
     "n_total_signal": 100,
-    "product_id": "202612062330-KFFC-FXUS62-AFDFFC",
-    "afd_time": "2026-12-06T23:30:00Z",
-    "updated": "2026-12-07T01:53:57.056832+00:00"
+    "product_id": "202612070923-KFFC-FXUS62-AFDFFC",
+    "afd_time": "2026-12-07T09:23:00Z",
+    "updated": "2026-12-07T11:37:21.449957+00:00"
   }
 }
