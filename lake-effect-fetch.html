@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Great Lakes Fetch Map – Alex Cooke</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap');
     :root {
@@ -47,6 +48,7 @@
     .lake-stat:last-child { border-bottom: none; }
     .lake-stat-label { color: var(--text-secondary); }
     .lake-stat-value { font-weight: 500; }
+    .disclaimer .credit-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(136,153,170,0.4); }
     .disclaimer { position: absolute; bottom: 10px; right: 10px; font-size: 0.65em; color: var(--text-dim); z-index: 1000; max-width: 260px; text-align: right; font-style: italic; }
     .d-br { display: block; } /* line break on desktop */
     .timeline-container { background: var(--bg-panel); border-top: 1px solid var(--border); padding: 8px 16px 12px; z-index: 1000; }
@@ -178,7 +180,7 @@
     </div>
     <div class="disclaimer">
       <div id="windCreatedBox" style="background:rgba(17,24,32,0.88); border:1px solid #1e2a3a; border-radius:5px; padding:6px 10px; margin-bottom:6px; font-style:normal; font-size:1.15em; font-weight:500; color:#c8d0da;">Forecast created: <span id="windCreatedTime">—</span></div>
-      <span class="disclaimer-text">Not an official NWS, NOAA, or ECCC product. <span class="d-br"></span>Personal research project by Alex Cooke. <span class="d-br"></span>Wind: NWS API + ECCC HRDPS via GeoMet. <span class="d-br"></span>SST: JPL MUR satellite analysis (daily, 1 km). <span class="d-br"></span>850 mb: ECCC HRDPS · Basemap: Esri. <span class="d-br"></span>Shoreline: Natural Earth 10m.</span>
+      <span class="disclaimer-text">Not an official NWS, NOAA, or ECCC product. <span class="d-br"></span>Personal research project by Alex Cooke. <span class="d-br"></span>Wind: NWS API + ECCC HRDPS via GeoMet. <span class="d-br"></span>SST: JPL MUR satellite analysis (daily, 1 km). <span class="d-br"></span>850 mb: ECCC HRDPS. <span class="d-br"></span>Basemap: <a class="credit-link" href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a class="credit-link" href="https://openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> <a class="credit-link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>. <span class="d-br"></span>Shoreline: Natural Earth 10m.</span>
     </div>
     <div class="cursor-readout" id="cursorReadout">
       <div class="cursor-readout-title">Cursor Readout</div>
@@ -243,6 +245,8 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
   <script>
   (function() {
@@ -577,14 +581,40 @@
 
     // ===== MAP =====
     function initMap() {
-      map = L.map('map', {center:[44.0,-84.5], zoom:6, zoomControl:true, attributionControl:false, keyboard:false});
+      map = L.map('map', {center:[44.0,-84.5], zoom:6, maxZoom:13, zoomControl:true, attributionControl:false, keyboard:false});
 
       // Custom panes for correct z-ordering
       map.createPane('baseFillPane').style.zIndex = 250;   // lake dark fills
       map.createPane('shorelinePane').style.zIndex = 350;   // shoreline outlines
       map.createPane('labelsPane').style.zIndex = 650;      // city/road labels (above everything)
 
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:13, crossOrigin:'anonymous'}).addTo(map);
+      addBasemap();
+    }
+
+    // Basemap: OpenMapTiles "Dark Matter" style served by OpenFreeMap (no key,
+    // no account; attribution required, see the credit line). The style is
+    // split in two: everything but place names draws under the fetch canvas,
+    // and the place names (cities, states, countries) draw on labelsPane above
+    // it. preserveDrawingBuffer lets the PNG/GIF export copy both canvases.
+    const BASEMAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/dark';
+    async function addBasemap() {
+      try {
+        const style = await (await fetch(BASEMAP_STYLE_URL)).json();
+        const isPlaceLabel = l => l.type === 'symbol' && l.id.startsWith('place');
+        const glOpts = {interactive:false, canvasContextAttributes:{preserveDrawingBuffer:true}};
+        const layers = [
+          L.maplibreGL({...glOpts, pane:'tilePane', style:{...style, layers:style.layers.filter(l => !isPlaceLabel(l))}}).addTo(map),
+          L.maplibreGL({...glOpts, pane:'labelsPane', style:{...style, layers:style.layers.filter(isPlaceLabel)}}).addTo(map),
+        ];
+        // OpenFreeMap's sprite lacks the style's city-dot icon ("circle-11");
+        // fill any missing icon with a transparent pixel so nothing errors.
+        for (const lyr of layers) {
+          const gl = lyr.getMaplibreMap();
+          gl.on('styleimagemissing', e => { if (!gl.hasImage(e.id)) gl.addImage(e.id, {width:1, height:1, data:new Uint8Array(4)}); });
+        }
+      } catch (e) {
+        console.error('Basemap failed to load:', e);
+      }
     }
     function addLakeBaseFills() {
       // Dark base fills (hide basemap water color)
@@ -600,10 +630,7 @@
         shorelinePolys.push(poly);
       }
 
-      // Labels tile layer — on custom labelsPane so it's ABOVE the canvas
-      // Esri reference labels (CARTO's keyless label tiles now carry an
-      // "API KEY REQUIRED" watermark). Esri tile URLs put {y} before {x}.
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {maxZoom:13, pane:'labelsPane', crossOrigin:'anonymous'}).addTo(map);
+      // Place labels are drawn on labelsPane (above the canvas) by addBasemap().
 
       // Canvas overlay — inside overlayPane, using layerPoint coordinates
       // so it moves correctly with the pane during drag.
@@ -1250,9 +1277,10 @@
       const mapRect = mapContainer.getBoundingClientRect();
       function drawTilesFromPane(pane) {
         if (!pane) return;
-        const imgs = pane.querySelectorAll('img.leaflet-tile');
+        // Raster tiles and the basemap's MapLibre canvases
+        const imgs = pane.querySelectorAll('img.leaflet-tile, .leaflet-gl-layer canvas');
         for (const img of imgs) {
-          if (!img.complete || !img.naturalWidth) continue;
+          if (img.tagName !== 'CANVAS' && (!img.complete || !img.naturalWidth)) continue;
           // Skip hidden or transitioning tiles
           const style = window.getComputedStyle(img);
           if (style.opacity === '0' || style.visibility === 'hidden') continue;
@@ -1394,6 +1422,12 @@
       ctx.fillStyle = '#8899aa';
       if (isRes) { ctx.fillText('0 h', lx + 14, ly + 62); ctx.fillText('2', lx + 68, ly + 62); ctx.fillText('5', lx + 120, ly + 62); ctx.fillText('10+', lx + 165, ly + 62); }
       else { ctx.fillText('0 km', lx + 14, ly + 62); ctx.fillText('80', lx + 68, ly + 62); ctx.fillText('160', lx + 118, ly + 62); ctx.fillText('250+', lx + 160, ly + 62); }
+
+      // Basemap credit (required by OpenMapTiles/OpenStreetMap on map images)
+      ctx.font = '400 9px "DM Sans", Arial, sans-serif';
+      ctx.fillStyle = '#8899aa';
+      const creditStr = '\u00a9 OpenMapTiles \u00a9 OpenStreetMap contributors';
+      ctx.fillText(creditStr, size.x - ctx.measureText(creditStr).width - 12, size.y - (windGenerated ? 46 : 10));
 
       // Forecast created box (bottom-right)
       if (windGenerated) {
