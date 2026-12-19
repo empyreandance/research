@@ -54,6 +54,11 @@ const state = {
 const map = new maplibregl.Map({
   container: "map", style: basemapStyle(), center: [-97, 38], zoom: 3.2,
   preserveDrawingBuffer: true, // required so the map canvas can be exported to PNG
+  // Keep the OpenFreeMap / OpenMapTiles / OpenStreetMap credit open. OSM's
+  // attribution guidelines let it collapse behind the (i) only after it has
+  // been shown, so MapLibre's auto-compact mode (collapsed on narrow maps after
+  // a drag) is turned off.
+  attributionControl: { compact: false },
 });
 // OpenFreeMap's sprite lacks a few icons its styles name; fill gaps with a
 // transparent pixel so nothing errors.
