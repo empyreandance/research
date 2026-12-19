@@ -437,12 +437,32 @@ const CanvasLayer = L.Layer.extend({
   redraw() { if (this._map) this._reset(); return this; },
 });
 
-// Esri's dark grey base (at 0.6, as the QLCS viewer) and its dark grey place labels above the radar; added once the
-// map has its first view, so no tiles are fetched for a view that is replaced at once
-function addTiles() {
-  const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
-  L.tileLayer(esri('World_Dark_Gray_Base'), { maxNativeZoom: 16, maxZoom: 13, opacity: 0.6 }).addTo(map);
-  L.tileLayer(esri('World_Dark_Gray_Reference'), { maxNativeZoom: 16, maxZoom: 13, pane: 'lbLabels' }).addTo(map);
+// Basemap: the OpenMapTiles "Dark Matter" style served by OpenFreeMap (no key, no account; attribution required, in
+// the map corner and the footer). Esri's keyless tiles are not licensed for non-Esri users, so they were replaced
+// 18 Dec 2026. Everything but place names draws at full opacity under the radar (Esri's grey needed 0.6; Dark Matter is
+// already that dark, and full opacity keeps the Michigan and Canada dimming visible); the place names draw on
+// lbLabels above the radar and the Michigan and Canada dimming, as Esri's labels did. Added once the map has its first
+// view, so no tiles are fetched for a view that is replaced at once.
+const BASEMAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/dark';
+async function addTiles() {
+  const attr = L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
+  attr.getContainer().classList.add('lb-credit');
+  // OpenFreeMap's own credit line arrives through this control once the style loads
+  try {
+    const style = await (await fetch(BASEMAP_STYLE_URL)).json();
+    const isPlaceLabel = l => l.type === 'symbol' && l.id.startsWith('place');
+    const base = L.maplibreGL({ interactive: false, pane: 'tilePane',
+      style: { ...style, layers: style.layers.filter(l => !isPlaceLabel(l)) } }).addTo(map);
+    const labels = L.maplibreGL({ interactive: false, pane: 'lbLabels',
+      style: { ...style, layers: style.layers.filter(isPlaceLabel) } }).addTo(map);
+    // OpenFreeMap's sprite lacks the style's city-dot icon; fill gaps with a transparent pixel so nothing errors
+    for (const lyr of [base, labels]) {
+      const gl = lyr.getMaplibreMap();
+      gl.on('styleimagemissing', e => { if (!gl.hasImage(e.id)) gl.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) }); });
+    }
+  } catch (e) {
+    console.error('Basemap failed to load:', e);
+  }
 }
 function initMap() {
   map = L.map('map', { zoomControl: false, attributionControl: false, keyboard: false, zoomSnap: 0.25, zoomDelta: 0.5,

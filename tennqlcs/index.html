@@ -6,6 +6,10 @@
 <title>OHX QLCS Tornado Detection</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" />
+<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<style>.leaflet-control-attribution.basemap-credit{background:rgba(10,12,16,0.6);color:#8a94a0;font-size:10px}.leaflet-control-attribution.basemap-credit a{color:#aab4c0}</style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -146,9 +150,25 @@ body{background:#0a0c10;color:#e0e4ec;font-family:'Outfit',sans-serif;overflow:h
 const CWA={south:34.99,north:36.68,west:-88.07,east:-84.66};
 const map=L.map('map',{center:[(CWA.south+CWA.north)/2,(CWA.west+CWA.east)/2],zoom:8,zoomControl:false,attributionControl:false,keyboard:false});
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:14,opacity:0.6}).addTo(map);
-// Place labels: Esri's dark-grey reference layer (CARTO's labels now need an API key and showed watermarks; swapped 17 Nov 2026)
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:14,pane:'overlayPane'}).addTo(map);
+map.setMaxZoom(14);
+// Basemap: OpenMapTiles "Dark Matter" style served by OpenFreeMap (no key, no
+// account; attribution required). Esri's keyless tiles are not licensed for
+// non-Esri users, so they were replaced 18 Dec 2026. OpenFreeMap's own credit
+// line comes in through the attribution control. Everything but place
+// names draws under the data at full opacity (Esri's grey needed 0.6; Dark Matter
+// is already that dark); place names draw on overlayPane.
+const attr=L.control.attribution({position:'bottomleft',prefix:false}).addTo(map);
+attr.getContainer().classList.add('basemap-credit');
+(async function addBasemap(){
+  try{
+    const style=await (await fetch('https://tiles.openfreemap.org/styles/dark')).json();
+    const isPlaceLabel=l=>l.type==='symbol'&&l.id.startsWith('place');
+    const base=L.maplibreGL({interactive:false,pane:'tilePane',style:{...style,layers:style.layers.filter(l=>!isPlaceLabel(l))}}).addTo(map);
+    const labels=L.maplibreGL({interactive:false,pane:'overlayPane',style:{...style,layers:style.layers.filter(isPlaceLabel)}}).addTo(map);
+    // OpenFreeMap's sprite lacks the style's city-dot icon; fill gaps with a transparent pixel.
+    for(const lyr of [base,labels]){const gl=lyr.getMaplibreMap();gl.on('styleimagemissing',e=>{if(!gl.hasImage(e.id))gl.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)});});}
+  }catch(e){console.error('Basemap failed to load:',e);}
+})();
 
 // Data source configuration
 const LIVE_BASE = 'https://ohx-data.alexcooke.co';  // VPS serving live data

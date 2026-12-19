@@ -55,6 +55,11 @@ const map = new maplibregl.Map({
   container: "map", style: basemapStyle(), center: [-97, 38], zoom: 3.2,
   preserveDrawingBuffer: true, // required so the map canvas can be exported to PNG
 });
+// OpenFreeMap's sprite lacks a few icons its styles name; fill gaps with a
+// transparent pixel so nothing errors.
+map.on("styleimagemissing", (e) => {
+  if (!map.hasImage(e.id)) map.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) });
+});
 // Arrow keys are reserved for FH scrubbing (setupArrowScrub). MapLibre's
 // built-in keyboard pan would otherwise also fire after a map click.
 map.keyboard.disable();
@@ -1614,33 +1619,14 @@ function consensusStripSVG(fhs, consensus, currentFH) {
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" class="ts-chart">${boxes}${labels}</svg>`;
 }
 
-// Esri Light Gray Canvas: a clean, muted, free basemap (no account/token) — the
-// light gray makes the colored count overlay stand out. CARTO's tiles started
-// requiring an API key in Sep 2026, so the base and labels now come from Esri.
+// Basemap: the OpenMapTiles "Positron" light-gray style served by OpenFreeMap
+// (no key, no account; attribution required). The light gray makes the colored
+// count overlay stand out. CARTO's keyless tiles started requiring an API key
+// in Sep 2026, and Esri's keyless tiles are not licensed for non-Esri users, so
+// the basemap moved to OpenFreeMap on 18 Dec 2026. Data layers are added on top
+// of the whole style, as they were over the Esri base and labels.
 function basemapStyle() {
-  const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
-  return {
-    version: 8,
-    sources: {
-      base: {
-        type: "raster",
-        tiles: [`${esri}/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`],
-        tileSize: 256,
-        maxzoom: 16,
-        attribution: "Esri, HERE, Garmin, © OpenStreetMap contributors",
-      },
-      labels: {
-        type: "raster",
-        tiles: [`${esri}/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`],
-        tileSize: 256,
-        maxzoom: 16,
-      },
-    },
-    layers: [
-      { id: "base", type: "raster", source: "base" },
-      { id: "labels", type: "raster", source: "labels" },
-    ],
-  };
+  return "https://tiles.openfreemap.org/styles/positron";
 }
 
 map.on("load", init);
