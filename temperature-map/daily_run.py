@@ -30,6 +30,7 @@ from datetime import datetime, date, timedelta
 
 import numpy as np
 import xarray as xr
+from scipy.ndimage import gaussian_filter
 import matplotlib
 matplotlib.use("Agg")  # Use non-interactive backend (no GUI window needed)
 import matplotlib.pyplot as plt
@@ -565,6 +566,64 @@ def compute_day_anomaly(forecast_grid, clim_normals, today_doy):
 # STEP 4: RENDER THE MAP
 # =============================================================================
 
+def smooth_anomaly(anomaly, valid, sigma=1.5):
+    """Gaussian smoothing that averages only valid cells.
+
+    Dividing the filtered values by the filtered weights means cells outside
+    `valid` neither pull their neighbors toward 0 nor push their own values
+    in. Cells outside `valid` still get a value from nearby valid cells, so
+    the color fill reaches the CONUS clip edge. Cells with no valid cell
+    within reach come back NaN."""
+    weights = valid.astype(float)
+    num = gaussian_filter(np.where(valid, anomaly, 0.0), sigma=sigma)
+    den = gaussian_filter(weights, sigma=sigma)
+    out = np.full(anomaly.shape, np.nan)
+    ok = den > 1e-3
+    out[ok] = num[ok] / den[ok]
+    return out
+
+
+_CONUS_MASK_CACHE = {}
+
+
+def conus_cell_mask(lon2d, lat2d):
+    """True for grid cells whose center is inside the US outline the map is
+    clipped to (Natural Earth 110m admin-0, the same file render_map uses).
+
+    The climatology and the regridded forecast are filled out over the ocean
+    by nearest-neighbor interpolation, and those offshore cells can carry
+    day counts near the half-year cap. They are hidden by the clip, but
+    before this mask they were smoothed into the coastal cells the map does
+    show. Returns None if the outline cannot be loaded."""
+    key = (lon2d.shape, float(lon2d.min()), float(lat2d.min()))
+    if key in _CONUS_MASK_CACHE:
+        return _CONUS_MASK_CACHE[key]
+    import cartopy.io.shapereader as shpreader
+    from matplotlib.path import Path as MplPath
+    mask = None
+    try:
+        reader = shpreader.Reader(shpreader.natural_earth(
+            resolution='110m', category='cultural', name='admin_0_countries'))
+        us_geom = None
+        for record in reader.records():
+            if record.attributes.get('NAME') == 'United States of America' or \
+               record.attributes.get('ISO_A2') == 'US':
+                us_geom = record.geometry
+                break
+        if us_geom is not None:
+            pts = np.column_stack([lon2d.ravel(), lat2d.ravel()])
+            inside = np.zeros(len(pts), dtype=bool)
+            polys = us_geom.geoms if hasattr(us_geom, 'geoms') else [us_geom]
+            for poly in polys:
+                inside |= MplPath(np.asarray(poly.exterior.coords)).contains_points(pts)
+            mask = inside.reshape(lon2d.shape)
+    except Exception as exc:
+        print(f"  WARNING: could not build the CONUS cell mask ({exc}); "
+              f"smoothing over every valid cell instead")
+    _CONUS_MASK_CACHE[key] = mask
+    return mask
+
+
 def render_map(anomaly, clim_lons, clim_lats, run_date, output_path,
                region_name=None, region_extent=None,
                capped_max=None, capped_min=None):
@@ -693,13 +752,24 @@ def render_map(anomaly, clim_lons, clim_lats, run_date, output_path,
                    
     # Smooth the anomaly field slightly for cleaner contours.
     # Without this, contourf can produce very jagged edges from grid noise.
-    from scipy.ndimage import gaussian_filter
-    anomaly_smooth = anomaly.copy()
-    # Only smooth where we have valid data
-    nan_mask = np.isnan(anomaly_smooth)
-    anomaly_smooth[nan_mask] = 0  # Temporarily fill NaN for filtering
-    anomaly_smooth = gaussian_filter(anomaly_smooth, sigma=1.5)
-    anomaly_smooth[nan_mask] = np.nan  # Restore NaN
+    # Only cells inside the clipped CONUS outline feed the smoothing, so the
+    # hidden offshore cells cannot bleed into the coast.
+    valid = ~np.isnan(anomaly)
+    conus = conus_cell_mask(lon2d, lat2d)
+    if conus is not None:
+        valid &= conus
+    anomaly_smooth = smooth_anomaly(anomaly, valid)
+
+    # The color is smoothed and the hatch flags are not, so a small capped
+    # patch inside a warm area could be drawn red under "below the yearly
+    # min" hatching (or blue under "above the yearly max"). Keep hatching
+    # only where the drawn color agrees. The map labels whole days, so a
+    # cell counts as warm only if its smoothed value rounds to +1 or more.
+    with np.errstate(invalid="ignore"):
+        if capped_max is not None:
+            capped_max = capped_max & (anomaly_smooth > -0.5)
+        if capped_min is not None:
+            capped_min = capped_min & (anomaly_smooth < 0.5)
 
     # Define contour levels: fine levels for the color fill, coarser for lines
     fill_levels = np.linspace(vmin, vmax, 91)   # Smooth color gradient

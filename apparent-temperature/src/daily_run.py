@@ -5,6 +5,10 @@ climatology grid, compute apparent temperature CALENDAR anomaly per cell
 schedule; positive = warmer, at every time of year), and
 render the result with MAX/MIN hatching for cells outside the climatological
 envelope.
+
+Each cell shows one channel: the feels-like high or the feels-like low,
+whichever is further from normal in days. Hatching comes from that same
+channel, so the hatch always describes the number the color shows.
 """
 
 import argparse
@@ -220,6 +224,37 @@ def build_cmap():
     )
 
 
+def smooth_anomaly(anomaly, valid, sigma=1.5):
+    """Gaussian smoothing that averages only valid cells.
+
+    Missing cells used to be set to 0 before filtering, which pulled every
+    cell next to them toward 0 days. Dividing the filtered values by the
+    filtered weights removes that bias. Cells with no valid cell within
+    reach come back NaN."""
+    weights = valid.astype(float)
+    num = gaussian_filter(np.where(valid, anomaly, 0.0), sigma=sigma)
+    den = gaussian_filter(weights, sigma=sigma)
+    out = np.full(anomaly.shape, np.nan)
+    ok = den > 1e-3
+    out[ok] = num[ok] / den[ok]
+    return out
+
+
+def hatch_agrees_with_color(capped_max, capped_min, smoothed):
+    """Keep hatching only where the drawn (smoothed) color has the same sign.
+
+    The color is smoothed and the hatch flags are not, so a small capped
+    patch inside a warm area could be drawn red under "below climatological
+    min" hatching (or blue under "above max"). The map labels whole days, so
+    a cell counts as warm only if its smoothed value rounds to +1 or more."""
+    with np.errstate(invalid="ignore"):
+        if capped_max is not None:
+            capped_max = capped_max & (smoothed > -0.5)
+        if capped_min is not None:
+            capped_min = capped_min & (smoothed < 0.5)
+    return capped_max, capped_min
+
+
 def add_capped_layer(ax, capped, hatch, lon2d, lat2d):
     """Draw hatching where capped is True. Direction is conveyed by the hatch
     pattern; see the legend below the colorbar."""
@@ -253,11 +288,10 @@ def render_map(anomaly, clim_lons, clim_lats, run_date, output_path,
     ax.add_feature(cfeature.LAKES, facecolor="#e6f0f7", edgecolor="#cccccc",
                    linewidth=0.5, zorder=1)
 
-    smoothed = anomaly.copy()
-    nan_mask = np.isnan(smoothed)
-    smoothed[nan_mask] = 0
-    smoothed = gaussian_filter(smoothed, sigma=1.5)
+    nan_mask = np.isnan(anomaly)
+    smoothed = smooth_anomaly(anomaly, ~nan_mask)
     smoothed[nan_mask] = np.nan
+    capped_max, capped_min = hatch_agrees_with_color(capped_max, capped_min, smoothed)
 
     abs_max = max(int(np.ceil(np.nanmax(np.abs(anomaly)) / 5.0) * 5), 20)
     vmin, vmax = -abs_max, abs_max
@@ -467,11 +501,15 @@ def main():
     max_anom = fill_qc_masked_with_neighbor_median(max_anom, fail_mask)
     min_anom = fill_qc_masked_with_neighbor_median(min_anom, fail_mask)
 
-    capped_max = cap_hi_M | cap_hi_m
-    capped_min = cap_lo_M | cap_lo_m
-
+    # The color shows whichever channel is further from normal in days, so
+    # the hatching must come from that same channel. (It used to be the
+    # union of both, which drew "below climatological min" hatching on red
+    # cells whenever mild nights set the color and cool afternoons were
+    # below the year's coldest normal high, or the other way around.)
     use_max = np.abs(np.nan_to_num(max_anom)) >= np.abs(np.nan_to_num(min_anom))
     headline = np.where(use_max, max_anom, min_anom)
+    capped_max = np.where(use_max, cap_hi_M, cap_hi_m)
+    capped_min = np.where(use_max, cap_lo_M, cap_lo_m)
 
     print(f"Calendar anomaly: {np.nanmin(headline):.0f} to {np.nanmax(headline):+.0f} days "
           f"(mean {np.nanmean(headline):+.1f})")
