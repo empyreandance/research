@@ -1,15 +1,15 @@
 {
   "office": "JAN",
-  "product_id": "202612200524-KJAN-FXUS64-AFDJAN",
-  "afd_time": "2026-12-20T05:24:00Z",
+  "product_id": "202612201755-KJAN-FXUS64-AFDJAN-AAA",
+  "afd_time": "2026-12-20T17:55:00Z",
   "section_type": "discussion",
-  "updated": "2026-12-20T06:23:56.864669+00:00",
-  "query_preview": "..\nIssued at 224 PM CST Sat Dec 19 2026\n\nThrough Sunday: continued dry but not as cold. Latest surface \nanalysis had a 1021mb high centered right over the CWA. This surface \nhigh will continue shifting east to the northern Florida peninsula by \nSunday evening. This will result in a light return flow tonight that \nwill continue Sunday. Latest satellite imagery/RAP analysis showed \nnorthwest flow aloft that will become nearly zonal Sunday. Together \nthese features will result in temperatures not bottoming out as low \ntonight and warming into the upper 50s to near 60 Sunday. /22/\n\nSunday Night through Saturday...\n\nCold and dry weather conditions will prevail across our CWA Sunday \nnight. Cloud cover will continue to increase from west to east \nmainly for areas along and south of I-20. Elsewhere, areas north of \nI-20 will see mostly clear skies. Nighttime lows will dip into the \nupper 30s to low 40s areawide. \n\nQuiet conditions will prevail across the area on Monday as a 1020mb \nsfc high continues to hover over the southeast CONUS. Cloud cover \nwill begin to gradually clear across the area heading into Monday \nafternoon. Afternoon highs will peak into the upper 60s across much \nof the area. A few locations across portions of southwest MS and \nportions of northeast LA could see daytime highs reach 70 degrees. \nDewpoints will begin to increase later Monday into Tuesday and a few \nareas in the south could see some isolated/scattered showers at this \ntime. Global guidance continues to show a lead shortwave ahead of \nthe main synoptic front will bring an initial round of rainfall \nacross the area late Tuesday as the warm front lifts north. Some \nstorms could produce locally heavy rainfall at times. \n\nRegarding the severe potential for late Tuesday into daytime \nWednesday, the severe looks limited as the activity locks \ninstability to the south. This lead shortwave may also lead a \nsuppressed warm sector ahead of the main front, meaning the primary \nthreat for severe storms should be focused along the front. While \nthere is a slight risk for severe, the surface low will occlude well \nnorth of the area, leading to strongly veered flow. This should \nlimit tornado threat, but a wind threat could still be supported due \nto strong straight hodographs. At this time, the Storm Prediction \nCenter (SPC) is still highlighting a low probability (15% chance) of \nsevere weather for late Tuesday/daytime Wednesday timeframe. While \ndetails are yet to be ironed out, an areawide slight risk will still \ncontinued to be advertised at this time. While this is broadly over \nthe area, especially in light of Christmas travel, expect the area \nto become more focused as we get closer to the event.\n\nIn the wake of the front Wednesday, high pressure with a Pacific \norigin will settle in and will keep cold conditions for the \nChristmas holiday into next weekend. While temperatures will be \nbelow normal, in some cases much below normal, dangerous cold is not \nanticipated. Freezing temperatures overnight, with highs in the 40s \nand 50s amid dry conditions is likely late next week into next \nweekend. /CR/",
+  "updated": "2026-12-20T18:26:31.062156+00:00",
+  "query_preview": "..\nIssued at 201 AM CST Sun Dec 20 2026\n\nWe will see a warming and moistening trend across the region heading \ninto the middle of this week as an upper-level trough develops to \nour west and pushes eastward. Timing and development of several \nshortwave features pivoting through this trough will continue affect \nthe potential for severe thunderstorms and heavy rainfall in our \nforecast area. Overall trends in guidance have been slow to evolve, \nbut generally the latest suite of guidance supports more limited \nadvection of moisture and and instability inland from the Gulf \nCoast. Ensemble guidance means depict the most favorable environment \nfor surface-based storms will develop Tuesday evening across East \nTexas and then become more restricted toward the Interstate 10 \ncorridor heading into Tuesday overnight and daytime hours of \nWednesday. Storms developing and moving northeast out of this zone \nhave the best chance for an organized severe thunderstorm threat \nbefore an eventual cold front sweeps west to east Wednesday \nafternoon and evening. Any severe storms could produce damaging wind \ngusts and tornadoes. No changes needed to current hazardous \nweather outlook graphics at this time.\n\nIn the wake of the cold front, a quick cool down will return for \nChristmas Eve through into the weekend. A fast-moving shortwave \ntrough Saturday into Sunday may bring a brief potential for rain \naround the weekend, but confidence is low at this time. /NF/",
   "analogs": [
     {
-      "datetime_utc": "2022-12-24T08:42Z",
-      "source_file": "JAN_2022_24_0842.txt",
-      "similarity": 0.9891120791435242,
+      "datetime_utc": "2025-02-13T16:07Z",
+      "source_file": "JAN_2025_13_1607.txt",
+      "similarity": 0.99247145652771,
       "label": "tornado",
       "is_severe": true,
       "daily_breakdown": {
@@ -22,9 +22,12 @@
           "counts": {}
         },
         "2": {
-          "label": "winter",
+          "label": "tornado",
           "counts": {
-            "winter": 2
+            "tornado": 12,
+            "severe_wind": 112,
+            "severe_hail": 1,
+            "flood": 1
           }
         },
         "3": {
@@ -36,69 +39,250 @@
           "counts": {}
         },
         "5": {
+          "label": "winter",
+          "counts": {
+            "winter": 8
+          }
+        },
+        "6": {
+          "label": "winter",
+          "counts": {
+            "winter": 31
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2016-08-11T21:18Z",
+      "source_file": "JAN_2016_11_2118.txt",
+      "similarity": 0.9911801218986511,
+      "label": "severe_wind",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
           "label": "severe_wind",
           "counts": {
+            "flood": 14,
+            "severe_wind": 1
+          }
+        },
+        "1": {
+          "label": "severe_wind",
+          "counts": {
+            "flood": 23,
             "severe_wind": 2
           }
+        },
+        "2": {
+          "label": "flood",
+          "counts": {
+            "flood": 8
+          }
+        },
+        "3": {
+          "label": "severe_wind",
+          "counts": {
+            "flood": 1,
+            "severe_wind": 3
+          }
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "severe_wind",
+          "counts": {
+            "flood": 2,
+            "severe_wind": 1
+          }
+        },
+        "6": {
+          "label": "flood",
+          "counts": {
+            "flood": 1
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2024-09-02T19:33Z",
+      "source_file": "JAN_2024_02_1933.txt",
+      "similarity": 0.9909226894378662,
+      "label": "flood",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "flood",
+          "counts": {
+            "flood": 3
+          }
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2004-08-04T20:38Z",
+      "source_file": "JAN_2004_04_2038.txt",
+      "similarity": 0.99039626121521,
+      "label": "quiet",
+      "is_severe": false,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "quiet",
+          "counts": {}
+        }
+      }
+    },
+    {
+      "datetime_utc": "2013-04-12T20:12Z",
+      "source_file": "JAN_2013_12_2012.txt",
+      "similarity": 0.9895442128181458,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "severe_hail",
+          "counts": {
+            "severe_hail": 2,
+            "flood": 1
+          }
+        },
+        "2": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 4,
+            "flood": 2
+          }
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
         },
         "6": {
           "label": "tornado",
           "counts": {
-            "severe_wind": 13,
-            "flood": 2,
+            "severe_wind": 21,
+            "tornado": 12,
+            "severe_hail": 5
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2008-08-25T08:46Z",
+      "source_file": "JAN_2008_25_0846.txt",
+      "similarity": 0.9892870187759399,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "4": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 4
+          }
+        },
+        "5": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "6": {
+          "label": "tornado",
+          "counts": {
+            "severe_wind": 1,
             "tornado": 1
           }
         }
       }
     },
     {
-      "datetime_utc": "2023-11-22T09:51Z",
-      "source_file": "JAN_2023_22_0951.txt",
-      "similarity": 0.9890446662902832,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2018-01-17T10:21Z",
-      "source_file": "JAN_2018_17_1021.txt",
-      "similarity": 0.9887906908988953,
-      "label": "tornado",
+      "datetime_utc": "2015-06-24T21:22Z",
+      "source_file": "JAN_2015_24_2122.txt",
+      "similarity": 0.9885480403900146,
+      "label": "severe_wind",
       "is_severe": true,
       "daily_breakdown": {
         "0": {
-          "label": "winter",
+          "label": "severe_wind",
           "counts": {
-            "winter": 26
+            "severe_hail": 8,
+            "severe_wind": 56,
+            "flood": 7
           }
         },
         "1": {
@@ -110,45 +294,100 @@
           "counts": {}
         },
         "3": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 4,
+            "severe_hail": 1
+          }
+        },
+        "4": {
           "label": "quiet",
           "counts": {}
         },
-        "4": {
+        "5": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_hail": 4,
+            "severe_wind": 3,
+            "flood": 2
+          }
+        },
+        "6": {
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 3,
+            "flood": 3,
+            "severe_hail": 5
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2016-07-17T20:38Z",
+      "source_file": "JAN_2016_17_2038.txt",
+      "similarity": 0.9883918166160583,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "1": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "2": {
+          "label": "quiet",
+          "counts": {}
+        },
+        "3": {
           "label": "severe_wind",
           "counts": {
             "severe_wind": 2
           }
         },
+        "4": {
+          "label": "quiet",
+          "counts": {}
+        },
         "5": {
           "label": "tornado",
           "counts": {
-            "severe_wind": 2,
+            "severe_wind": 14,
+            "severe_hail": 1,
+            "tornado": 1
+          }
+        },
+        "6": {
+          "label": "flood",
+          "counts": {
+            "flood": 2
+          }
+        }
+      }
+    },
+    {
+      "datetime_utc": "2020-08-27T23:53Z",
+      "source_file": "JAN_2020_27_2353.txt",
+      "similarity": 0.9882509708404541,
+      "label": "tornado",
+      "is_severe": true,
+      "daily_breakdown": {
+        "0": {
+          "label": "tornado",
+          "counts": {
+            "severe_wind": 17,
+            "flood": 3,
             "tornado": 3
           }
         },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2013-01-16T03:58Z",
-      "source_file": "JAN_2013_16_0358.txt",
-      "similarity": 0.9886066913604736,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 42
-          }
-        },
         "1": {
-          "label": "winter",
+          "label": "tornado",
           "counts": {
-            "winter": 128
+            "severe_wind": 7,
+            "tornado": 2,
+            "flood": 7
           }
         },
         "2": {
@@ -156,56 +395,16 @@
           "counts": {}
         },
         "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2013-01-15T22:44Z",
-      "source_file": "JAN_2013_15_2244.txt",
-      "similarity": 0.9886066913604736,
-      "label": "flood",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
           "label": "flood",
           "counts": {
-            "flood": 3,
-            "winter": 42
+            "flood": 1
           }
-        },
-        "1": {
-          "label": "winter",
-          "counts": {
-            "winter": 42
-          }
-        },
-        "2": {
-          "label": "winter",
-          "counts": {
-            "winter": 128
-          }
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
         },
         "4": {
-          "label": "quiet",
-          "counts": {}
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 1
+          }
         },
         "5": {
           "label": "quiet",
@@ -218,11 +417,11 @@
       }
     },
     {
-      "datetime_utc": "2022-02-06T21:09Z",
-      "source_file": "JAN_2022_06_2109.txt",
-      "similarity": 0.988537073135376,
-      "label": "winter",
-      "is_severe": false,
+      "datetime_utc": "2012-04-14T21:08Z",
+      "source_file": "JAN_2012_14_2108.txt",
+      "similarity": 0.9880201816558838,
+      "label": "severe_wind",
+      "is_severe": true,
       "daily_breakdown": {
         "0": {
           "label": "quiet",
@@ -237,194 +436,43 @@
           "counts": {}
         },
         "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "winter",
+          "label": "flood",
           "counts": {
-            "winter": 3
-          }
-        }
-      }
-    },
-    {
-      "datetime_utc": "2025-12-26T05:41Z",
-      "source_file": "JAN_2025_26_0541.txt",
-      "similarity": 0.9884284734725952,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2025-12-25T20:22Z",
-      "source_file": "JAN_2025_25_2022.txt",
-      "similarity": 0.9884284734725952,
-      "label": "quiet",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2022-01-21T20:24Z",
-      "source_file": "JAN_2022_21_2024.txt",
-      "similarity": 0.9884110689163208,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "winter",
-          "counts": {
-            "winter": 5
-          }
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "4": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "5": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "6": {
-          "label": "quiet",
-          "counts": {}
-        }
-      }
-    },
-    {
-      "datetime_utc": "2017-12-27T11:14Z",
-      "source_file": "JAN_2017_27_1114.txt",
-      "similarity": 0.9880872964859009,
-      "label": "winter",
-      "is_severe": false,
-      "daily_breakdown": {
-        "0": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "1": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "2": {
-          "label": "quiet",
-          "counts": {}
-        },
-        "3": {
-          "label": "winter",
-          "counts": {
-            "winter": 2
+            "flood": 5
           }
         },
         "4": {
-          "label": "winter",
-          "counts": {
-            "winter": 12
-          }
+          "label": "quiet",
+          "counts": {}
         },
         "5": {
           "label": "quiet",
           "counts": {}
         },
         "6": {
-          "label": "quiet",
-          "counts": {}
+          "label": "severe_wind",
+          "counts": {
+            "severe_wind": 2,
+            "severe_hail": 2
+          }
         }
       }
     }
   ],
   "signal": {
     "level": "QUIET",
-    "severe_fraction": 0.32,
-    "mean_similarity": 0.9852925097942352,
+    "severe_fraction": 0.71,
+    "mean_similarity": 0.9837684887647629,
     "base_rate": 0.6949098167819205,
-    "signal_value": -0.37490981678192054,
-    "percentile": 10,
+    "signal_value": 0.015090183218079423,
+    "percentile": 39,
     "office_lift": 0.0652501832180794,
-    "n_severe": 2,
+    "n_severe": 8,
     "n_total": 10,
-    "n_severe_signal": 32,
+    "n_severe_signal": 71,
     "n_total_signal": 100,
-    "product_id": "202612200524-KJAN-FXUS64-AFDJAN",
-    "afd_time": "2026-12-20T05:24:00Z",
-    "updated": "2026-12-20T06:23:56.864669+00:00"
+    "product_id": "202612201755-KJAN-FXUS64-AFDJAN-AAA",
+    "afd_time": "2026-12-20T17:55:00Z",
+    "updated": "2026-12-20T18:26:31.062156+00:00"
   }
 }
